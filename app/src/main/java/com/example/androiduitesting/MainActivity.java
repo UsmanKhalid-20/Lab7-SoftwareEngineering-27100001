@@ -2,6 +2,7 @@ package com.example.androiduitesting;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -38,8 +39,19 @@ public class MainActivity extends AppCompatActivity {
 
         cityAdapter = new ArrayAdapter<>(this, R.layout.content, dataList);
 
-
         cityList.setAdapter(cityAdapter);
+
+        cityList.setOnItemClickListener((parent, view, position, id) -> {
+            // Get the city name that was clicked
+            String selectedCity = (String) parent.getItemAtPosition(position);
+
+            // Create an Intent to switch to ShowActivity
+            Intent intent = new Intent(MainActivity.this, ShowActivity.class);
+
+            // Pass the city name to the new activity
+            intent.putExtra("CITY_NAME", selectedCity);
+            startActivity(intent);
+        });
 
         final Button addButton = findViewById(R.id.button_add);
         addButton.setOnClickListener(new View.OnClickListener() {
